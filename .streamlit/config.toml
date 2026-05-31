@@ -1,0 +1,10 @@
+[theme]
+primaryColor = '#1B6B4A'
+backgroundColor = '#F8F9FA'
+secondaryBackgroundColor = '#F0F4F3'
+textColor = '#1A1A2E'
+font = 'sans serif'
+
+[server]
+#layout is not in server, it's set in page_config or just set here if streamlit supports it?
+# Actually layout = "wide" is usually set in st.set_page_config.
