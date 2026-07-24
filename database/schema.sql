@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     full_name TEXT NOT NULL,
+    xp INTEGER DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     last_login TIMESTAMP NULL
 );
@@ -32,7 +33,7 @@ CREATE TABLE IF NOT EXISTS habits (
     description TEXT NULL,
     frequency TEXT CHECK (frequency IN ('daily','weekly')) DEFAULT 'daily',
     target_per_day INTEGER DEFAULT 1,
-    icon TEXT DEFAULT '✅',
+    icon TEXT DEFAULT '',
     color TEXT DEFAULT '#4CAF50',
     is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -138,7 +139,7 @@ CREATE TABLE IF NOT EXISTS achievements (
     achievement_name TEXT NOT NULL,
     description TEXT NULL,
     category TEXT CHECK (category IN ('task','habit','spiritual','streak','special')),
-    icon TEXT DEFAULT '🏆',
+    icon TEXT DEFAULT '',
     earned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -156,3 +157,18 @@ CREATE TABLE IF NOT EXISTS user_settings (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     UNIQUE (user_id, setting_key)
 );
+
+CREATE TABLE IF NOT EXISTS muhasabah_logs (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER,
+    log_date DATE NOT NULL,
+    gratitude TEXT NULL,
+    improvement TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE (user_id, log_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_muhasabah_logs_user_date ON muhasabah_logs(user_id, log_date);
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS xp INTEGER DEFAULT 0;

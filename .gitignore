@@ -18,3 +18,11 @@ database/*.sqlite
 
 # Logs
 *.log
+
+# Environment variables
+.env
+.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db

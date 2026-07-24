@@ -1,4 +1,4 @@
-/* Ihsan Tracker Custom CSS */
+
 :root {
     --primary-color: #1B6B4A;
     --primary-light: #2E8B65;
@@ -7,11 +7,11 @@
     --bg-main: #F8F9FA;
     --bg-secondary: #FFFFFF;
     --text-main: #1A1A2E;
-    --text-muted: #64748B;
-    --success: #22C55E;
-    --warning: #F59E0B;
-    --danger: #EF4444;
-    --info: #3B82F6;
+    --text-muted: #475569;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --info: #1d4ed8;
     --border: #E2E8F0;
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -28,7 +28,7 @@ body {
     background-color: var(--bg-main);
 }
 
-/* Custom Cards */
+
 .metric-card {
     background-color: var(--bg-secondary);
     border-radius: var(--radius-lg);
@@ -59,7 +59,7 @@ body {
     margin-bottom: 0.25rem;
 }
 
-/* Buttons */
+
 .stButton > button {
     border-radius: var(--radius-md);
     font-weight: 500;
@@ -76,7 +76,7 @@ body {
     background-color: var(--primary-light) !important;
 }
 
-/* Auth Container */
+
 .auth-container {
     max-width: 400px;
     margin: 0 auto;
